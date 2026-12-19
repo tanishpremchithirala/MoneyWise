@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102a24">
+<title>MoneyWise — Pocket Money & Savings Tracker</title>
+<style>
+:root{--ink:#152a25;--muted:#6c7c75;--bg:#f4f7f3;--card:#fff;--line:#e5ece6;--green:#167a55;--green2:#dff4e8;--red:#c65353;--redbg:#fff0ed;--gold:#e6aa42;--shadow:0 10px 30px rgba(22,54,42,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1200px;margin:auto;padding:24px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:#153d31;color:#c9f2d9;display:grid;place-items:center;font-size:23px}.brand h1{font-size:21px;margin:0;letter-spacing:-.5px}.brand p{margin:1px 0 0;color:var(--muted);font-size:12px}.welcome-line{margin-top:0;color:#d8f3e2;font-size:13px;font-weight:750}.welcome-line time{color:#c5ddd1;font-weight:500;margin-left:7px}.hero-details{display:grid;gap:8px;margin-top:13px}.hero-date{font-size:12px;color:#c5ddd1}.hero-goal{display:inline-flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;font-weight:650;color:#fff}.hero-goal span{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:6px 9px}.header-actions{display:flex;gap:9px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:white;color:var(--ink);padding:10px 14px;border-radius:11px;font-weight:650}.btn.primary{background:var(--green);color:white;border-color:var(--green)}.btn.soft{background:var(--green2);color:#176443;border-color:transparent}.btn.danger{color:var(--red)}
+.hero{background:linear-gradient(115deg,#153c31,#205b43);color:white;border-radius:22px;padding:24px 26px;display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:18px;box-shadow:var(--shadow)}.hero h2{font-size:23px;line-height:1.2;margin:0 0 6px;letter-spacing:-.6px}.hero p{margin:0;color:#c5ddd1}.hero-mark{font-size:42px;opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px}.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:var(--shadow)}.stat .label{color:var(--muted);font-size:12px;font-weight:650}.stat .value{font-size:25px;font-weight:780;letter-spacing:-.7px;margin:7px 0 2px}.stat .hint{font-size:11px;color:var(--muted)}.stat .symbol{float:right;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:#edf6ef}
+.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:start}.panel{margin-bottom:16px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.panel h3{font-size:16px;margin:0;letter-spacing:-.2px}.sub{color:var(--muted);font-size:12px;margin:3px 0 0}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:700;color:#53655c}.field input,.field select{width:100%;border:1px solid #dce6dd;border-radius:10px;padding:11px 12px;background:#fbfdfb;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:#4d9c76;box-shadow:0 0 0 3px #dff4e8}.type-switch{display:grid;grid-template-columns:1fr 1fr;background:#f0f4f0;border-radius:11px;padding:4px}.type-switch button{border:0;background:transparent;border-radius:8px;padding:9px;font-weight:700;color:var(--muted)}.type-switch button.active.in{background:#dff4e8;color:#176443}.type-switch button.active.out{background:#ffebe8;color:#b64c45}
+.form-actions{display:flex;gap:9px;margin-top:14px}.form-actions button{flex:1}.goal-box{background:#f7faf7;border:1px solid var(--line);border-radius:13px;padding:14px}.goal-top{display:flex;justify-content:space-between;gap:10px;align-items:start}.goal-top strong{font-size:19px}.progress{height:10px;border-radius:20px;background:#e6eee7;overflow:hidden;margin:12px 0 8px}.progress>div{height:100%;background:linear-gradient(90deg,#22966b,#79c98e);border-radius:20px;width:0;transition:width .25s}.goal-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.goal-form{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:12px}.goal-form input{min-width:0;width:100%;border:1px solid #dce6dd;border-radius:9px;padding:9px}
+.alerts{display:grid;gap:9px}.alert{border-radius:12px;padding:12px 13px;background:#f0f7f1;border:1px solid #e1eee3;font-size:13px;display:flex;gap:9px;align-items:flex-start}.alert.warn{background:#fff7e8;border-color:#f5e6c6}.alert .emoji{font-size:17px}
+.chart-wrap{display:flex;align-items:center;gap:18px;min-height:170px}.donut{width:150px;height:150px;flex:none}.legend{display:grid;gap:9px;min-width:0;flex:1}.legend-row{display:flex;justify-content:space-between;gap:10px;font-size:12px}.legend-name{display:flex;gap:7px;align-items:center;min-width:0}.dot{width:9px;height:9px;border-radius:3px;flex:none}.legend-name span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.empty{color:var(--muted);font-size:13px;text-align:center;padding:22px 8px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.filters input,.filters select{border:1px solid #dce6dd;border-radius:9px;padding:9px;background:white;min-width:0}.filters .filter-type{width:100%;max-width:260px}.filter-details{display:flex;gap:8px;flex-wrap:wrap;width:100%}.filter-details[hidden]{display:none}.filter-details select,.filter-details input{flex:1;min-width:145px}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:510px}th{text-align:left;color:var(--muted);font-size:11px;font-weight:700;padding:10px 8px;border-bottom:1px solid var(--line)}td{padding:12px 8px;border-bottom:1px solid #eef2ee;font-size:12px}tr:last-child td{border-bottom:0}.category{background:#f0f5f0;padding:5px 8px;border-radius:20px;white-space:nowrap}.amount.in{color:#168153;font-weight:750}.amount.out{color:#c65353;font-weight:750}.row-actions{display:flex;gap:5px}.row-actions button{border:0;background:#f1f5f1;border-radius:7px;padding:6px 8px;font-size:11px}.row-actions .del{color:#bd4b4b}
+.footer{text-align:center;color:#8a9990;font-size:11px;padding:10px 0 24px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#183d31;color:white;padding:11px 16px;border-radius:11px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}.toast.show{opacity:1}
+@media(max-width:800px){.app{padding:16px}.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.hero{padding:20px}.goal-form{grid-template-columns:1fr 1fr}.goal-form button{grid-column:1/-1}}
+@media(max-width:460px){.app{padding:12px}.brand p{display:none}.header-actions .btn{padding:8px 10px;font-size:12px}.hero h2{font-size:20px}.hero-mark{font-size:32px}.stat{padding:14px}.stat .value{font-size:21px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.chart-wrap{gap:10px}.donut{width:125px;height:125px}.goal-form{grid-template-columns:1fr}.goal-form button{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">₹</div><div><h1>MoneyWise</h1><p>Your pocket money, with a plan.</p></div></div>
+ <div class="header-actions"><button class="btn danger" id="resetBtn">↺ Reset all data</button><button class="btn" id="exportBtn">↓ Export CSV</button><button class="btn soft" id="demoBtn">＋ Load demo</button></div>
+</header>
+<section class="hero"><div><div class="welcome-line"><span id="greeting">Good day</span><time id="liveDateTime" aria-live="off"></time></div><h2 style="margin-top:7px">Spend with purpose today so you can celebrate the goal tomorrow.</h2><div class="hero-details"><div class="hero-date" id="todayDate">Today: —</div><div class="hero-goal" id="heroGoal"><span>Set a savings goal to see your countdown.</span></div></div></div><div class="hero-mark">🌱</div></section>
+<section class="stats">
+ <div class="stat"><span class="symbol">↗</span><div class="label">TOTAL RECEIVED</div><div class="value" id="received">₹0</div><div class="hint">All money in</div></div>
+ <div class="stat"><span class="symbol">↘</span><div class="label">TOTAL SPENT</div><div class="value" id="spent">₹0</div><div class="hint">All money out</div></div>
+ <div class="stat"><span class="symbol">◈</span><div class="label">CURRENT BALANCE</div><div class="value" id="balance">₹0</div><div class="hint">Received minus spent</div></div>
+ <div class="stat"><span class="symbol">◎</span><div class="label">SAVED TOWARDS GOAL</div><div class="value" id="saved">₹0</div><div class="hint">Based on current balance</div></div>
+</section>
+<div class="layout">
+ <div>
+  <section class="panel">
+   <div class="panel-head"><div><h3 id="formTitle">Add a transaction</h3><p class="sub">Record pocket money or an expense.</p></div><span>✍️</span></div>
+   <form id="entryForm">
+    <div class="field full"><label>TRANSACTION TYPE</label><div class="type-switch"><button type="button" class="active in" data-type="in">＋ Money in</button><button type="button" data-type="out">− Money out</button></div></div>
+    <div class="form-grid" style="margin-top:12px">
+     <div class="field"><label for="date">DATE *</label><input id="date" type="date" required></div>
+     <div class="field"><label for="amount">AMOUNT (₹) *</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="e.g. 100" required></div>
+     <div class="field"><label for="category">CATEGORY *</label><select id="category" required></select></div>
+     <div class="field"><label for="note">NOTE (OPTIONAL)</label><input id="note" maxlength="80" placeholder="What was it for?"></div>
+    </div>
+    <div class="form-actions"><button class="btn primary" type="submit" id="submitBtn">＋ Add entry</button><button class="btn" type="button" id="cancelEdit" hidden>Cancel</button></div>
+   </form>
+  </section>
+  <section class="panel">
+   <div class="panel-head"><div><h3>Savings goal</h3><p class="sub">Give your savings a target and a deadline.</p></div><span>🎯</span></div>
+   <div class="goal-box">
+    <div class="goal-top"><div><div class="sub" id="goalName">Your next big thing</div><strong id="goalAmount">₹0</strong></div><div style="text-align:right"><strong id="goalPercent">0%</strong><div class="sub">completed</div></div></div>
+    <div class="progress"><div id="goalBar"></div></div>
+    <div class="goal-meta"><span id="goalSaved">₹0 saved</span><span id="goalDeadline">Choose a target date</span></div>
+   </div>
+   <form class="goal-form" id="goalForm">
+    <input id="goalTitle" placeholder="Goal name (e.g. Headphones)" maxlength="40" aria-label="Goal name">
+    <input id="goalTarget" type="number" min="1" step=".01" placeholder="Target ₹" aria-label="Target amount" required>
+    <input id="goalDate" type="date" aria-label="Target date" required>
+    <button class="btn primary" type="submit">Save goal</button>
+   </form>
+  </section>
+  <section class="panel">
+   <div class="panel-head"><div><h3>Smart alerts</h3><p class="sub">Helpful nudges based on your activity.</p></div><span>💡</span></div>
+   <div class="alerts" id="alerts"></div>
+  </section>
+ </div>
+ <div>
+  <section class="panel">
+   <div class="panel-head"><div><h3>Where your money goes</h3><p class="sub">Expense breakdown by category</p></div><span>📊</span></div>
+   <div id="chartArea" class="chart-wrap"></div>
+  </section>
+  <section class="panel">
+   <div class="panel-head"><div><h3>Transaction history</h3><p class="sub" id="recordCount">0 records · newest first</p></div></div>
+   <div class="filters"><select id="filterType" class="filter-type" aria-label="Transaction type"><option value="">Select transaction type…</option><option value="in">Money In</option><option value="out">Money Out</option></select><div class="filter-details" id="filterDetails" hidden><select id="filterCategory" aria-label="Category"><option value="">All categories</option></select><input type="date" id="fromDate" aria-label="From date" title="From date"><input type="date" id="toDate" aria-label="To date" title="To date"><input type="search" id="search" placeholder="Search notes…" aria-label="Search notes"></div></div>
+   <div class="table-wrap"><table><thead><tr><th>DATE</th><th>DETAILS</th><th>TYPE</th><th>AMOUNT</th><th>ACTIONS</th></tr></thead><tbody id="history"></tbody></table><div class="empty" id="emptyState">No transactions yet. Add your first entry to get started.</div></div>
+  </section>
+ </div>
+</div>
+<div class="footer">MoneyWise · Your data stays on this device, in this browser. No account needed.</div>
+</div><div class="toast" id="toast" role="status"></div>
+<script>
+(()=> {
+ const KEY='moneywise_transactions_v1', GOAL='moneywise_goal_v1';
+ const cats={in:['Pocket money','Gift','Allowance','Other income'],out:['Food & snacks','Travel','Accommodation','Books & stationery','Entertainment','Shopping','Other expense']};
+ const colors=['#2e8b63','#e5a642','#5c82b7','#b77bb8','#df806d','#78aaa0','#9a9f70'];
+ const load=(k,f)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch{return f}};
+ let entries=load(KEY,[]),goal=load(GOAL,{title:'',target:0,date:''}),type='in',editing=null;
+ const $=id=>document.getElementById(id), today=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
+ const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+ const save=()=>{localStorage.setItem(KEY,JSON.stringify(entries));localStorage.setItem(GOAL,JSON.stringify(goal))};
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
+ function updateGreeting(){const now=new Date(),hour=now.getHours();$('greeting').textContent=hour<12?'Good Morning':hour<17?'Good Afternoon':hour<21?'Good Evening':'Good Night';$('liveDateTime').textContent=now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});$('todayDate').textContent='Today: '+now.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
+ function validCalendarDate(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const [y,m,d]=s.split('-').map(Number);const date=new Date(y,m-1,d);return date.getFullYear()===y&&date.getMonth()===m-1&&date.getDate()===d}
+ function validDate(s){return validCalendarDate(s)&&s<=today()}
+ function setType(t){type=t;document.querySelectorAll('.type-switch button').forEach(b=>{b.className=b.dataset.type===t?'active '+t:''});fillCats()}
+ function fillCats(){const list=cats[type];$('category').innerHTML=list.map(c=>`<option>${c}</option>`).join('')}
+ function totals(){let inc=0,out=0;entries.forEach(e=>e.type==='in'?inc+=e.amount:out+=e.amount);return{inc,out,balance:inc-out}}
+ function render(){
+  const {inc,out,balance}=totals();$('received').textContent=money(inc);$('spent').textContent=money(out);$('balance').textContent=money(balance);$('balance').style.color=balance<0?'#c65353':'';
+  $('saved').textContent=money(Math.max(0,balance));renderGoal(balance);renderChart();renderAlerts(balance,out);renderHistory();
+ }
+ function renderGoal(balance){
+  const target=Number(goal.target)||0, saved=Math.max(0,balance), pct=target?Math.min(100,saved/target*100):0;
+  $('goalName').textContent=goal.title||'Your next big thing';$('goalAmount').textContent=target?money(target):'Set your target';$('goalPercent').textContent=Math.round(pct)+'%';$('goalBar').style.width=pct+'%';$('goalSaved').textContent=money(saved)+' saved';
+  $('goalDeadline').textContent=goal.date?'By '+new Date(goal.date+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'Choose a target date';
+  $('goalTitle').value=goal.title||'';$('goalTarget').value=goal.target||'';$('goalDate').value=goal.date||'';
+  const hero=$('heroGoal');if(!target||!goal.date){hero.innerHTML='<span>Set a savings goal to see your countdown.</span>';}else{const todayDate=new Date(today()+'T00:00:00'),deadline=new Date(goal.date+'T00:00:00'),days=Math.round((deadline-todayDate)/86400000),needed=Math.max(0,target-saved);const dayLabel=days>0?`${days} day${days===1?'':'s'} left`:days===0?'Goal date is today':`Deadline passed ${Math.abs(days)} day${Math.abs(days)===1?'':'s'} ago`;const moneyLabel=needed?`${money(needed)} still needed`:'Goal amount reached';hero.innerHTML=`<span>🎯 ${esc(dayLabel)}</span><span>💰 ${esc(moneyLabel)}</span>`;}
+ }
+ function renderChart(){
+  const sums={};entries.filter(e=>e.type==='out').forEach(e=>sums[e.category]=(sums[e.category]||0)+e.amount);
+  const items=Object.entries(sums).sort((a,b)=>b[1]-a[1]),total=items.reduce((s,x)=>s+x[1],0),area=$('chartArea');
+  if(!total){area.innerHTML='<div class="empty" style="width:100%">Your spending chart will appear once you add an expense.</div>';return}
+  let angle=0,parts=items.map((it,i)=>{const a=it[1]/total*360,start=angle;angle+=a;return `${colors[i%colors.length]} ${start}deg ${angle}deg`});
+  area.innerHTML=`<svg class="donut" viewBox="0 0 160 160" role="img" aria-label="Spending by category"><circle cx="80" cy="80" r="58" fill="none" stroke="#edf1ed" stroke-width="23"/><circle cx="80" cy="80" r="58" fill="none" stroke="url(#none)" stroke-width="0"/><path d="${donutPath(items,total)}" fill="none" stroke-width="23" stroke-linecap="butt" /></svg><div class="legend">${items.map((it,i)=>`<div class="legend-row"><div class="legend-name"><i class="dot" style="background:${colors[i%colors.length]}"></i><span>${esc(it[0])}</span></div><strong>${Math.round(it[1]/total*100)}%</strong></div>`).join('')}<div class="sub">Total spent: ${money(total)}</div></div>`;
+  const svg=area.querySelector('svg'),ns='http://www.w3.org/2000/svg';let a=-90;
+  items.forEach((it,i)=>{let sweep=it[1]/total*360,el=document.createElementNS(ns,'path');el.setAttribute('d',arc(80,80,58,a,a+sweep));el.setAttribute('fill','none');el.setAttribute('stroke',colors[i%colors.length]);el.setAttribute('stroke-width','23');svg.appendChild(el);a+=sweep});
+  const center=document.createElementNS(ns,'text');center.setAttribute('x','80');center.setAttribute('y','84');center.setAttribute('text-anchor','middle');center.setAttribute('font-size','13');center.setAttribute('font-weight','700');center.setAttribute('fill','#183d31');center.textContent=money(total);svg.appendChild(center);
+ }
+ function arc(cx,cy,r,start,end){const rad=d=>d*Math.PI/180,x1=cx+r*Math.cos(rad(start)),y1=cy+r*Math.sin(rad(start)),x2=cx+r*Math.cos(rad(end)),y2=cy+r*Math.sin(rad(end)),large=end-start>180?1:0;return `M ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2}`}
+ function donutPath(){return ''}
+ function renderAlerts(balance,spent){
+  const a=[],target=Number(goal.target)||0;
+  if(target&&goal.date){const days=Math.ceil((new Date(goal.date+'T23:59:59')-new Date(today()+'T00:00:00'))/86400000),needed=Math.max(0,target-Math.max(0,balance));
+   if(days>0)a.push({icon:'🎯',text:needed?`Save ${money(needed/days)} a day to reach your ${money(target)} goal in ${days} days.`:`You’ve reached your savings goal. Amazing work!`,warn:false});
+   else if(days===0)a.push({icon:'⏰',text:needed?`Your goal date is today. You still need ${money(needed)} to reach your target.`:'Your savings goal is complete!',warn:!!needed});
+   else a.push({icon:'📅',text:needed?`Your goal date has passed. You are ${money(needed)} away from your target.`:'You reached your goal!',warn:!!needed});
+  }else a.push({icon:'🎯',text:'Set a savings goal and target date to get a daily savings plan.',warn:false});
+  if(spent){const top=Object.entries(entries.filter(e=>e.type==='out').reduce((m,e)=>(m[e.category]=(m[e.category]||0)+e.amount,m),{})).sort((x,y)=>y[1]-x[1])[0];if(top)a.push({icon:'🍿',text:`${top[0]} are ${Math.round(top[1]/spent*100)}% of your spending.`,warn:top[1]/spent>=.45})}
+  else a.push({icon:'📊',text:'Add an expense to see which category takes the biggest share of your spending.',warn:false});
+  const recent=entries.filter(e=>e.type==='out').sort((a,b)=>b.date.localeCompare(a.date))[0];if(recent){const days=Math.floor((new Date(today())-new Date(recent.date+'T00:00:00'))/86400000);if(days>=7)a.push({icon:'🌿',text:`It’s been ${days} days since your last recorded expense. Keep your tracker up to date!`,warn:true})}
+  $('alerts').innerHTML=a.map(x=>`<div class="alert ${x.warn?'warn':''}"><span class="emoji">${x.icon}</span><span>${esc(x.text)}</span></div>`).join('');
+ }
+ function renderHistory(){
+  const selectedType=$('filterType').value,detailsVisible=!!selectedType;
+  $('filterDetails').hidden=!detailsVisible;
+  const q=detailsVisible?$('search').value.toLowerCase():'',cat=detailsVisible?$('filterCategory').value:'',from=detailsVisible?$('fromDate').value:'',to=detailsVisible?$('toDate').value:'';
+  const categoryOptions=selectedType?cats[selectedType]:[];
+  $('filterCategory').innerHTML='<option value="">All categories</option>'+categoryOptions.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
+  if(cat)$('filterCategory').value=cat;
+  const rows=entries.filter(e=>(!selectedType||e.type===selectedType)&&(!cat||e.category===cat)&&(!from||e.date>=from)&&(!to||e.date<=to)&&(!q||(e.note||'').toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created);
+  $('recordCount').textContent=`${rows.length} record${rows.length===1?'':'s'} · newest first`;
+  $('history').innerHTML=rows.map(e=>`<tr><td>${new Date(e.date+'T00:00:00').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'2-digit'})}</td><td><strong>${esc(e.note||e.category)}</strong><div class="sub">${esc(e.category)}</div></td><td><span class="category">${e.type==='in'?'Money in':'Money out'}</span></td><td class="amount ${e.type}">${e.type==='in'?'+':'−'}${money(e.amount)}</td><td><div class="row-actions"><button data-edit="${e.id}" aria-label="Edit entry">Edit</button><button class="del" data-delete="${e.id}" aria-label="Delete entry">Delete</button></div></td></tr>`).join('');
+  $('emptyState').hidden=rows.length>0;
+ }
+ $('entryForm').addEventListener('submit',e=>{e.preventDefault();const date=$('date').value,amount=Number($('amount').value),category=$('category').value;if(!validDate(date)){toast('Enter a valid date (not in the future).');return}if(!Number.isFinite(amount)||amount<=0){toast('Amount must be greater than ₹0.');return}if(!category){toast('Choose a category.');return}
+  const old=editing?entries.find(x=>x.id===editing):null;const current=totals();const availableBalance=current.balance-(old?(old.type==='in'?old.amount:-old.amount):0);const receivedWithoutOld=current.inc-(old&&old.type==='in'?old.amount:0);
+  if(type==='out'&&receivedWithoutOld<=0){toast('Add money in before recording an expense.');return}
+  if(type==='out'&&amount>availableBalance){toast(`Insufficient balance. Available: ${money(Math.max(0,availableBalance))}; entered: ${money(amount)}.`);return}
+  const record={id:editing||crypto.randomUUID(),date,type,category,amount,note:$('note').value.trim(),created:old?old.created:Date.now()};
+  if(editing){const i=entries.findIndex(x=>x.id===editing);if(i>=0)entries[i]=record}else entries.push(record);
+  const wasEditing=!!editing;save();resetForm();render();toast(wasEditing?'Entry updated':'Entry added');
+ });
+ function resetForm(){editing=null;$('entryForm').reset();$('date').value=today();$('formTitle').textContent='Add a transaction';$('submitBtn').textContent='＋ Add entry';$('cancelEdit').hidden=true;setType(totals().balance===0?'in':'out')}
+ $('cancelEdit').onclick=resetForm;
+ document.querySelectorAll('.type-switch button').forEach(b=>b.onclick=()=>setType(b.dataset.type));
+ $('history').addEventListener('click',e=>{const edit=e.target.dataset.edit,del=e.target.dataset.delete;if(edit){const x=entries.find(v=>v.id===edit);if(!x)return;editing=x.id;setType(x.type);$('date').value=x.date;$('amount').value=x.amount;$('category').value=x.category;$('note').value=x.note;$('formTitle').textContent='Edit transaction';$('submitBtn').textContent='Save changes';$('cancelEdit').hidden=false;window.scrollTo({top:0,behavior:'smooth'})}if(del){const target=entries.find(x=>x.id===del);if(!target)return;
+   if(target.type==='in'){
+    const current=totals(),balanceAfterDelete=current.balance-target.amount;
+    if(balanceAfterDelete<0){
+     const message=`Can't delete this Money in entry because your balance would become negative (${money(balanceAfterDelete)}). You can edit the entry instead.
+
+If you still need to delete it, ALL Money out (expense) entries will also be erased. Do you want to delete this Money in entry and erase all expenses?`;
+     if(!confirm(message))return;
+     entries=entries.filter(x=>x.id!==del&&x.type!=='out');
+     save();render();toast('Money in entry deleted; all expenses erased');return;
+    }
+   }
+   if(confirm('Delete this transaction?')){entries=entries.filter(x=>x.id!==del);save();render();toast('Entry deleted')}
+  }});
+ $('filterType').addEventListener('change',()=>{$('filterCategory').value='';$('search').value='';$('fromDate').value='';$('toDate').value='';renderHistory()});
+ ['search','filterCategory','fromDate','toDate'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',renderHistory));
+ $('goalForm').addEventListener('submit',e=>{e.preventDefault();const target=Number($('goalTarget').value),date=$('goalDate').value;if(!Number.isFinite(target)||target<=0){toast('Enter a target greater than ₹0.');return}if(!date||!validCalendarDate(date)||date<today()){toast('Choose a valid target date today or later.');return}goal={title:$('goalTitle').value.trim(),target,date};save();render();toast('Savings goal saved')});
+ $('demoBtn').onclick=()=>{if(entries.length&&!confirm('Add fictional demo entries to your current history?'))return;const sample=[['Pocket money','in',500, -6,'Weekly allowance'],['Food & snacks','out',75,-5,'Juice and sandwich'],['Travel','out',40,-4,'Bus fare'],['Pocket money','in',300,-3,'Extra pocket money'],['Books & stationery','out',120,-2,'Notebook'],['Entertainment','out',90,-1,'Movie rental']];sample.forEach(([category,t,amount,d,n])=>{let date=new Date();date.setDate(date.getDate()+d);entries.push({id:crypto.randomUUID(),date:(()=>{const d=new Date(date);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)})(),type:t,category,amount,note:n,created:Date.now()+Math.random()})});if(!goal.target)goal={title:'New headphones',target:2000,date:(()=>{const d=new Date();d.setDate(d.getDate()+20);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)})()};save();render();toast('Fictional demo data added')};
+ $('resetBtn').onclick=()=>{if(!confirm('Reset MoneyWise completely? This will permanently delete ALL transaction entries and your savings goal from this browser. This cannot be undone. Do you want to continue?'))return;entries=[];goal={title:'',target:0,date:''};localStorage.removeItem(KEY);localStorage.removeItem(GOAL);resetForm();$('filterType').value='';$('search').value='';$('filterCategory').value='';$('fromDate').value='';$('toDate').value='';render();toast('All MoneyWise data has been erased')};
+ $('exportBtn').onclick=()=>{const rows=[['Date','Type','Category','Amount INR','Note'],...entries.map(e=>[e.date,e.type,e.category,e.amount,e.note])];const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='moneywise-transactions.csv';a.click();URL.revokeObjectURL(a.href)};
+ $('date').max=today();$('date').value=today();$('goalDate').min=today();setType(totals().balance===0?'in':'out');render();updateGreeting();setInterval(updateGreeting,1000);
+})();
+</script>
+</body></html>
