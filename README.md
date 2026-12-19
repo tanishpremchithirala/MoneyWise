@@ -1,7 +1,7 @@
 # MoneyWise
 A Browser-based money tracker that helps students record pocket money received and expenses, understand spending categories, and make progress towards a savings goal with a target date.
 Technology: HTML5, CSS3 and vanilla JavaScript.
-
+AI Tool: ChatGPT
 How it works:
 - Runs directly in a web browser.
 - Stores transactions and savings goals in browser localStorage.
