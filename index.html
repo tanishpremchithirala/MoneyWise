@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#102a24">
 <title>MoneyWise — Pocket Money & Savings Tracker</title>
 <style>
@@ -24,6 +24,92 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;ma
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#183d31;color:white;padding:11px 16px;border-radius:11px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}.toast.show{opacity:1}
 @media(max-width:800px){.app{padding:16px}.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.hero{padding:20px}.goal-form{grid-template-columns:1fr 1fr}.goal-form button{grid-column:1/-1}}
 @media(max-width:460px){.app{padding:12px}.brand p{display:none}.header-actions .btn{padding:8px 10px;font-size:12px}.hero h2{font-size:20px}.hero-mark{font-size:32px}.stat{padding:14px}.stat .value{font-size:21px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.chart-wrap{gap:10px}.donut{width:125px;height:125px}.goal-form{grid-template-columns:1fr}.goal-form button{grid-column:auto}}
+
+/* Adaptive layout: viewport size drives layout; OS class only tunes native controls. */
+html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+body{min-width:320px; min-height:100vh; min-height:100dvh;}
+button,input,select{touch-action:manipulation;}
+input,select,button{ -webkit-tap-highlight-color:transparent; }
+.app{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right));}
+.panel,.stat,.hero{min-width:0;}
+.hero>div:first-child{min-width:0;}
+.hero h2{overflow-wrap:anywhere;}
+.header-actions .btn{white-space:nowrap;}
+.filters>*{max-width:100%;}
+.field input,.field select,.filters input,.filters select,.goal-form input{min-height:44px;}
+.btn,.type-switch button,.row-actions button{min-height:42px;}
+.table-wrap{max-width:100%;}
+@media(max-width:800px){
+ .app{padding:16px max(16px,env(safe-area-inset-right)) 22px max(16px,env(safe-area-inset-left));}
+ header{align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:16px;}
+ .header-actions{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));}
+ .header-actions .btn{padding:10px 8px;font-size:12px;}
+ .hero{align-items:flex-start;gap:12px;padding:20px;margin-bottom:14px;}
+ .hero h2{font-size:clamp(19px,4vw,23px);}
+ .hero-mark{font-size:34px;flex:none;}
+ .stats{gap:10px;margin-bottom:14px;}
+ .layout{gap:0;}
+ .panel{padding:15px;border-radius:15px;margin-bottom:12px;}
+ .goal-form{grid-template-columns:1fr 1fr;}
+ .goal-form button{grid-column:1/-1;}
+ .filters{display:grid;grid-template-columns:1fr;}
+ .filters .filter-type{width:100%;max-width:none;}
+ .filter-details{display:grid;grid-template-columns:1fr 1fr;}
+ .filter-details select,.filter-details input{width:100%;min-width:0;}
+}
+@media(max-width:560px){
+ .app{padding:12px max(12px,env(safe-area-inset-right)) 20px max(12px,env(safe-area-inset-left));}
+ .brand h1{font-size:19px;}.brand p{display:block;font-size:11px;}
+ .header-actions{grid-template-columns:1fr 1fr;}
+ .header-actions #resetBtn{grid-column:1/-1;}
+ .hero{border-radius:17px;padding:17px;}
+ .hero h2{font-size:19px;line-height:1.28;}
+ .welcome-line{display:flex;flex-wrap:wrap;gap:3px 8px;font-size:12px;}
+ .welcome-line time{margin-left:0;}
+ .hero-details{margin-top:11px;}
+ .hero-goal{display:grid;grid-template-columns:1fr;}
+ .hero-goal span{width:100%;}
+ .hero-mark{font-size:28px;}
+ .stats{grid-template-columns:1fr 1fr;gap:8px;}
+ .stat{padding:12px;border-radius:13px;}
+ .stat .value{font-size:clamp(17px,5vw,21px);overflow-wrap:anywhere;}
+ .stat .label{font-size:10px;}
+ .form-grid{grid-template-columns:1fr;gap:10px;}
+ .field.full{grid-column:auto;}
+ .form-actions{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));z-index:3;background:rgba(244,247,243,.94);padding:8px;border-radius:12px;backdrop-filter:blur(8px);}
+ .goal-form{grid-template-columns:1fr;}
+ .goal-form button{grid-column:auto;}
+ .chart-wrap{gap:12px;min-height:0;}
+ .donut{width:clamp(105px,34vw,130px);height:auto;}
+ .legend{gap:7px;}
+ .legend-row{font-size:11px;}
+ .filter-details{grid-template-columns:1fr;}
+ /* Convert transaction rows into readable mobile cards instead of a wide table. */
+ .table-wrap{overflow:visible;}
+ table{display:block;min-width:0;width:100%;}
+ thead{display:none;}
+ tbody{display:grid;gap:9px;}
+ tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 4px 14px rgba(22,54,42,.04);}
+ tbody td{display:flex;flex-direction:column;gap:3px;padding:0;border:0;min-width:0;font-size:12px;overflow-wrap:anywhere;}
+ tbody td:before{content:attr(data-label);font-size:9px;letter-spacing:.04em;font-weight:750;color:var(--muted);}
+ tbody td:nth-child(2){grid-column:1/-1;grid-row:2;}
+ tbody td:nth-child(5){grid-column:1/-1;align-items:flex-end;}
+ .row-actions button{padding:8px 12px;}
+ .footer{padding-bottom:calc(18px + env(safe-area-inset-bottom));}
+ .toast{width:calc(100% - 24px);max-width:420px;text-align:center;bottom:calc(12px + env(safe-area-inset-bottom));}
+}
+@media(max-width:360px){
+ .hero-mark{display:none;}
+ .stats{grid-template-columns:1fr;}
+ .chart-wrap{flex-direction:column;align-items:center;}
+ .legend{width:100%;}
+}
+/* OS detection is progressive enhancement only; never let OS override screen-size layout. */
+body.os-ios input,body.os-ios select{font-size:16px;}
+body.os-android input,body.os-android select{color-scheme:light;}
+body.os-windows,body.os-macos,body.os-linux{color-scheme:light;}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important;}}
+
 </style>
 </head>
 <body>
@@ -94,7 +180,10 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;ma
  const colors=['#2e8b63','#e5a642','#5c82b7','#b77bb8','#df806d','#78aaa0','#9a9f70'];
  const load=(k,f)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch{return f}};
  let entries=load(KEY,[]),goal=load(GOAL,{title:'',target:0,date:''}),type='in',editing=null;
- const $=id=>document.getElementById(id), today=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
+ const $=id=>document.getElementById(id);
+ function detectPlatform(){const ua=navigator.userAgent||'',platform=navigator.userAgentData?.platform||navigator.platform||'';let os='other';if(/iPhone|iPad|iPod/i.test(ua)||(/Mac/i.test(platform)&&navigator.maxTouchPoints>1))os='ios';else if(/Android/i.test(ua))os='android';else if(/Win/i.test(platform))os='windows';else if(/Mac/i.test(platform))os='macos';else if(/Linux/i.test(platform))os='linux';document.body.classList.add('os-'+os);document.documentElement.dataset.platform=os;const mobile=matchMedia('(max-width: 800px)').matches||matchMedia('(pointer: coarse)').matches;document.documentElement.dataset.layout=mobile?'mobile':'desktop';}
+ detectPlatform();
+ const today=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
  const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
  const save=()=>{localStorage.setItem(KEY,JSON.stringify(entries));localStorage.setItem(GOAL,JSON.stringify(goal))};
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -149,7 +238,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;ma
   if(cat)$('filterCategory').value=cat;
   const rows=entries.filter(e=>(!selectedType||e.type===selectedType)&&(!cat||e.category===cat)&&(!from||e.date>=from)&&(!to||e.date<=to)&&(!q||(e.note||'').toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created);
   $('recordCount').textContent=`${rows.length} record${rows.length===1?'':'s'} · newest first`;
-  $('history').innerHTML=rows.map(e=>`<tr><td>${new Date(e.date+'T00:00:00').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'2-digit'})}</td><td><strong>${esc(e.note||e.category)}</strong><div class="sub">${esc(e.category)}</div></td><td><span class="category">${e.type==='in'?'Money in':'Money out'}</span></td><td class="amount ${e.type}">${e.type==='in'?'+':'−'}${money(e.amount)}</td><td><div class="row-actions"><button data-edit="${e.id}" aria-label="Edit entry">Edit</button><button class="del" data-delete="${e.id}" aria-label="Delete entry">Delete</button></div></td></tr>`).join('');
+  $('history').innerHTML=rows.map(e=>`<tr><td data-label="DATE">${new Date(e.date+'T00:00:00').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'2-digit'})}</td><td data-label="DETAILS"><strong>${esc(e.note||e.category)}</strong><div class="sub">${esc(e.category)}</div></td><td data-label="TYPE"><span class="category">${e.type==='in'?'Money in':'Money out'}</span></td><td data-label="AMOUNT" class="amount ${e.type}">${e.type==='in'?'+':'−'}${money(e.amount)}</td><td data-label="ACTIONS"><div class="row-actions"><button data-edit="${e.id}" aria-label="Edit entry">Edit</button><button class="del" data-delete="${e.id}" aria-label="Delete entry">Delete</button></div></td></tr>`).join('');
   $('emptyState').hidden=rows.length>0;
  }
  $('entryForm').addEventListener('submit',e=>{e.preventDefault();const date=$('date').value,amount=Number($('amount').value),category=$('category').value;if(!validDate(date)){toast('Enter a valid date (not in the future).');return}if(!Number.isFinite(amount)||amount<=0){toast('Amount must be greater than ₹0.');return}if(!category){toast('Choose a category.');return}
@@ -183,6 +272,7 @@ If you still need to delete it, ALL Money out (expense) entries will also be era
  $('demoBtn').onclick=()=>{if(entries.length&&!confirm('Add fictional demo entries to your current history?'))return;const sample=[['Pocket money','in',500, -6,'Weekly allowance'],['Food & snacks','out',75,-5,'Juice and sandwich'],['Travel','out',40,-4,'Bus fare'],['Pocket money','in',300,-3,'Extra pocket money'],['Books & stationery','out',120,-2,'Notebook'],['Entertainment','out',90,-1,'Movie rental']];sample.forEach(([category,t,amount,d,n])=>{let date=new Date();date.setDate(date.getDate()+d);entries.push({id:crypto.randomUUID(),date:(()=>{const d=new Date(date);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)})(),type:t,category,amount,note:n,created:Date.now()+Math.random()})});if(!goal.target)goal={title:'New headphones',target:2000,date:(()=>{const d=new Date();d.setDate(d.getDate()+20);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)})()};save();render();toast('Fictional demo data added')};
  $('resetBtn').onclick=()=>{if(!confirm('Reset MoneyWise completely? This will permanently delete ALL transaction entries and your savings goal from this browser. This cannot be undone. Do you want to continue?'))return;entries=[];goal={title:'',target:0,date:''};localStorage.removeItem(KEY);localStorage.removeItem(GOAL);resetForm();$('filterType').value='';$('search').value='';$('filterCategory').value='';$('fromDate').value='';$('toDate').value='';render();toast('All MoneyWise data has been erased')};
  $('exportBtn').onclick=()=>{const rows=[['Date','Type','Category','Amount INR','Note'],...entries.map(e=>[e.date,e.type,e.category,e.amount,e.note])];const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='moneywise-transactions.csv';a.click();URL.revokeObjectURL(a.href)};
+ window.addEventListener('resize',()=>{document.documentElement.dataset.layout=matchMedia('(max-width: 800px)').matches||matchMedia('(pointer: coarse)').matches?'mobile':'desktop'},{passive:true});
  $('date').max=today();$('date').value=today();$('goalDate').min=today();setType(totals().balance===0?'in':'out');render();updateGreeting();setInterval(updateGreeting,1000);
 })();
 </script>
